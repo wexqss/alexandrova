@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Тест API</title>
+</head>
+<body>
+<h1>Тестирование Alexsanrova API</h1>
+
+<button onclick="getUsers()">Получить всех пользователей</button>
+<button onclick="createUser()">Создать тестового пользователя</button>
+
+<div id="result"></div>
+
+<script>
+    async function getUsers() {
+        try {
+            const response = await fetch('http://localhost:3000/api/users');
+            const data = await response.json();
+            document.getElementById('result').innerHTML =
+                '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+        } catch (error) {
+            console.error('Ошибка:', error);
+        }
+    }
+
+    async function createUser() {
+        try {
+            const response = await fetch('http://localhost:3000/api/users', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    name: 'Тестовый пользователь',
+                    email: 'test' + Date.now() + '@example.com',
+                    age: 30
+                })
+            });
+            const data = await response.json();
+            document.getElementById('result').innerHTML =
+                '<pre>Создан: ' + JSON.stringify(data, null, 2) + '</pre>';
+        } catch (error) {
+            console.error('Ошибка:', error);
+        }
+    }
+</script>
+</body>
+</html>
